@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Burnout Detector</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="main">
+    <div class="card">
+        <h1>🧠 Burnout Detector</h1>
+        <p class="subtitle">Track your mental well-being in real time</p>
+
+        <form method="POST">
+            <div class="grid">
+                <input type="number" step="0.1" name="sleep" placeholder="Sleep (hrs)" required>
+                <input type="number" step="0.1" name="screen" placeholder="Screen Time (hrs)" required>
+                <input type="number" step="0.1" name="study" placeholder="Study Time (hrs)" required>
+                <input type="number" name="mood" min="1" max="5" placeholder="Mood (1-5)" required>
+            </div>
+
+            <textarea name="text" placeholder="How are you feeling? (optional)"></textarea>
+
+            <button type="submit">Analyze</button>
+        </form>
+
+        {% if result %}
+        <div class="result">
+            <h2>{{status}}</h2>
+
+            <div class="bar">
+                <div class="fill" style="width: {{score*10}}%; background: {{color}};"></div>
+            </div>
+
+            <p class="score">Score: {{score}} / 10</p>
+
+            <div class="tips">
+                <h3>Suggestions</h3>
+                <ul>
+                    {% for tip in tips %}
+                    <li>{{tip}}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
